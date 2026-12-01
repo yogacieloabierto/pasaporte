@@ -1,0 +1,54 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YACA 52 · Pasaporte 2027</title><style> *{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#263d35;font:16px system-ui}main{max-width:720px;margin:auto;padding:24px}header{background:#284b40;color:white;padding:28px;border-radius:28px 28px 80px 28px}h1{font-size:40px;margin:8px 0}section{background:white;border-radius:20px;padding:20px;margin:18px 0}button,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px;background:#e5e9db;color:#263d35}button.on{background:#284b40;color:white}button.primary{background:#284b40;color:white;width:100%}#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#days button{padding:10px 0}textarea{width:100%;min-height:90px;border:1px solid #bbb;border-radius:10px;padding:10px}progress{width:100%;accent-color:#284b40}a{color:#284b40}small{display:block;margin:10px 0}footer{padding:12px 0}button:focus-visible{outline:3px solid #d18d50}</style><main><header>YOGA A CIELO ABIERTO<h1>52 semanas de Yoga</h1>Pasaporte digital · 2027</header><section><strong id="count"></strong><progress id="progress" max="52"></progress><small>Tu progreso personal</small><div id="grid"></div></section><section><small id="date"></small><h2 id="topic"></h2><p id="meaning"></p><h3>Tu reto semanal</h3><p id="challenge"></p><h3>Registro diario</h3><div id="days"></div><h3>Mi reflexión</h3><textarea id="note" placeholder="¿Qué descubrí esta semana?"></textarea><p><button class="primary" id="complete"></button></p></section><section><button id="export">Guardar respaldo</button> <button id="import">Restaurar respaldo</button><input type="file" id="file" accept="application/json" hidden><small>El progreso se guarda en este navegador. Guarda un respaldo antes de cambiar de dispositivo.</small><a href="https://www.momoyoga.com/yaca/">Practica con nosotros · Momoyoga</a></section><footer>YACA 52 · Una práctica a la vez.</footer></main><script>
+const raw=`Sankalpa|Intención|Escribe una intención para el año y léela cada mañana.
+Asana|Posturas|Practica cinco minutos de movimiento consciente al día.
+Pranayama|Respiración consciente|Observa tu respiración natural durante tres minutos.
+Ahimsa|No violencia|Cambia una autocrítica por una frase respetuosa.
+Satya|Veracidad|Practica expresar una verdad con respeto.
+Asteya|No robar|Respeta el tiempo y los límites de otra persona.
+Brahmacharya|Moderación|Identifica una actividad que consume tu energía y modérala.
+Aparigraha|No apego|Dona o deja ir un objeto que ya no necesitas.
+Saucha|Limpieza|Organiza un espacio pequeño de tu hogar.
+Santosha|Contentamiento|Escribe algo que aprecias de tu vida actual.
+Tapas|Disciplina|Mantén un hábito consciente de cinco minutos cada día.
+Svadhyaya|Autoestudio|Observa y escribe un patrón de pensamiento recurrente.
+Ishvara Pranidhana|Entrega|Identifica algo fuera de tu control y practica aceptarlo.
+Pratyahara|Retiro de los sentidos|Pasa cinco minutos sin pantallas ni estímulos innecesarios.
+Dharana|Concentración|Dedica tres minutos a observar un solo punto de atención.
+Dhyana|Meditación|Siéntate en silencio cinco minutos sin juzgar tus pensamientos.
+Samadhi|Absorción meditativa|Reflexiona sobre momentos de presencia plena sin intentar forzar un estado.
+Annamaya Kosha|Cuerpo físico|Observa las sensaciones de tu cuerpo durante una caminata.
+Pranamaya Kosha|Cuerpo energético|Observa cómo cambia tu vitalidad durante el día.
+Manomaya Kosha|Mente y emociones|Nombra una emoción sin juzgarla.
+Vijnanamaya Kosha|Discernimiento|Antes de decidir, distingue impulso de intención.
+Anandamaya Kosha|Dicha|Dedica tiempo a una experiencia sencilla de serenidad.
+Sattva|Claridad y equilibrio|Crea cinco minutos de quietud en tu rutina.
+Rajas|Actividad|Observa cuándo la actividad se convierte en agitación.
+Tamas|Inercia|Da un pequeño paso hacia una tarea pendiente.
+Yin y Yang|Complementariedad|Alterna movimiento y descanso consciente.
+Muladhara|Raíz|Siente el contacto de tus pies con el suelo.
+Svadhisthana|Creatividad|Dedica diez minutos a crear sin evaluar el resultado.
+Manipura|Voluntad|Cumple una pequeña promesa que te hayas hecho.
+Anahata|Corazón|Realiza un gesto de amabilidad.
+Vishuddha|Expresión|Expresa una necesidad de forma clara y respetuosa.
+Ajna|Observación interior|Observa un pensamiento antes de reaccionar.
+Sahasrara|Conexión|Reflexiona sobre tu relación con algo mayor que tú.
+Mantra|Repetición consciente|Repite una palabra o frase significativa durante tres minutos.
+Mudra|Gesto simbólico|Practica Anjali Mudra y observa tu respiración.
+Prithvi|Tierra|Camina conscientemente y observa el suelo.
+Apas|Agua|Bebe un vaso de agua con atención plena.
+Agni|Fuego|Dedica unos minutos a una actividad que te motive.
+Vayu|Aire|Observa el movimiento del aire durante una caminata.
+Akasha|Espacio|Deja un espacio libre en tu agenda.
+Mauna|Silencio|Practica diez minutos de silencio voluntario.
+Yoga Nidra|Descanso consciente|Escucha una práctica breve de Yoga Nidra.
+Savasana|Reposo|Descansa cinco minutos en una postura cómoda.
+Karma Yoga|Acción desinteresada|Haz una buena acción sin esperar recompensa.
+Bhakti Yoga|Devoción|Dedica un momento a aquello que valoras profundamente.
+Jnana Yoga|Conocimiento|Lee una enseñanza de yoga y reflexiona sobre ella.
+Raja Yoga|Disciplina meditativa|Combina respiración, concentración y meditación breve.
+Seva|Servicio|Ofrece ayuda concreta a alguien.
+Vairagya|Desapego|Practica una actividad sin aferrarte al resultado.
+Gratitud|Reconocimiento|Escribe tres cosas que agradeces.
+Integración|Yoga cotidiano|Combina tres enseñanzas del año en un día.
+Cierre|Reflexión anual|Revisa tu pasaporte y escribe qué deseas continuar.`;
+const topics=raw.split('\n').map(x=>x.split('|'));let data={};try{data=JSON.parse(localStorage.getItem('yaca52-v1')||'{}')}catch{}let w=0;const $=id=>document.getElementById(id);function save(){try{localStorage.setItem('yaca52-v1',JSON.stringify(data))}catch{alert('No se pudo guardar en este navegador. Usa el respaldo.')}}function current(){return data[w]||(data[w]={days:Array(7).fill(false),note:'',done:false})}function render(){let n=Object.values(data).filter(x=>x.done).length;$('count').textContent=n+' de 52 semanas completadas';$('progress').value=n;$('grid').replaceChildren();topics.forEach((t,i)=>{let b=document.createElement('button');b.textContent=(i+1)+(data[i]?.done?' ✓':'');b.className=data[i]?.done?'on':'';b.setAttribute('aria-label','Semana '+(i+1)+' '+t[0]);if(i===w)b.style.outline='2px solid #d18d50';b.onclick=()=>{w=i;render()};$('grid').append(b)});let a=new Date(2027,0,4+w*7),z=new Date(2027,0,10+w*7),fmt=d=>d.toLocaleDateString('es-PR',{day:'numeric',month:'short',year:'numeric'});$('date').textContent='Semana '+(w+1)+' · '+fmt(a)+' – '+fmt(z);$('topic').textContent=topics[w][0];$('meaning').textContent=topics[w][1];$('challenge').textContent=topics[w][2];let c=current();$('days').replaceChildren();['L','M','X','J','V','S','D'].forEach((d,i)=>{let b=document.createElement('button');b.textContent=d+(c.days[i]?' ✓':'');b.className=c.days[i]?'on':'';b.onclick=()=>{c.days[i]=!c.days[i];save();render()};$('days').append(b)});$('note').value=c.note;$('complete').textContent=c.done?'✓ Completado · desmarcar':'Marcar reto como completado'}$('note').oninput=e=>{current().note=e.target.value;save()};$('complete').onclick=()=>{current().done=!current().done;save();render()};$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='yaca52-respaldo.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!v||typeof v!=='object'||Array.isArray(v)||Object.entries(v).some(([k,x])=>!/^\d+$/.test(k)||+k>51||!x||!Array.isArray(x.days)||x.days.length!==7||x.days.some(y=>typeof y!=='boolean')||typeof x.note!=='string'||typeof x.done!=='boolean'))throw Error();if(confirm('¿Reemplazar el progreso actual con el respaldo?')){data=v;save();render()}}catch{alert('Respaldo no válido.')}e.target.value=''};render();</script></html>
